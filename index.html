@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تهنئة رمضان | شركة المركز العربي للاستشارات</title>
+
+  <style>
+    @font-face{
+      font-family: "MajallaCustom";
+      src: url("assets/majalla.ttf") format("truetype");
+      font-style: normal;
+      font-weight: normal;
+    }
+
+    :root{
+      --bg0:#070a12;
+      --bg1:#0b1220;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --border: rgba(255,255,255,.12);
+      --text: #e9efff;
+      --muted: rgba(233,239,255,.70);
+      --accent: #0b5f6f;
+      --accent2:#083b45;
+      --shadow: 0 24px 70px rgba(0,0,0,.50);
+      --radius: 22px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100svh;
+      display:grid;
+      place-items:center;
+      padding: 22px;
+      background:
+        radial-gradient(1200px 700px at 50% -10%, rgba(11,95,111,.35), transparent 55%),
+        radial-gradient(900px 500px at 15% 18%, rgba(255,255,255,.06), transparent 55%),
+        radial-gradient(900px 500px at 85% 15%, rgba(255,255,255,.04), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg0) 80%);
+    }
+
+    .shell{ width: min(940px, 100%); }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--panel2), var(--panel));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .top{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding: 18px 18px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(11,95,111,.22), transparent 55%);
+    }
+    .logo{
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.35));
+    }
+    .titles h1{
+      margin:0;
+      font-size: 17px;
+      letter-spacing: .2px;
+    }
+    .titles p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .content{ padding: 18px 18px 20px; }
+    .center{ text-align:center; }
+
+    .btnRow{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+
+    button{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(11,95,111,.95), rgba(8,59,69,.95));
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform .06s ease, opacity .2s ease;
+    }
+    button:active{ transform: translateY(1px); }
+    button.secondary{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .field{
+      width: min(620px, 100%);
+      margin: 0 auto;
+      display:grid;
+      gap: 10px;
+    }
+    label{
+      text-align:right;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    input{
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      font-size: 18px;
+      outline:none;
+      direction: rtl;
+    }
+    input:focus{
+      border-color: rgba(11,95,111,.65);
+      box-shadow: 0 0 0 4px rgba(11,95,111,.18);
+    }
+
+    .previewWrap{
+      width: min(760px, 100%);
+      margin: 16px auto 0;
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background: rgba(0,0,0,.16);
+      padding: 12px;
+    }
+    .previewWrap img{
+      width: 100%;
+      height: auto;
+      display:block;
+      border-radius: 14px;
+      background: rgba(255,255,255,.02);
+    }
+
+    .hint{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+    .status{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 20px;
+    }
+    .hidden{ display:none; }
+    .spacer{ height: 6px; }
+
+    .miniLink{
+      display:inline-block;
+      margin-top: 8px;
+      color: rgba(233,239,255,.85);
+      font-size: 12.5px;
+      text-decoration: underline;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <div class="card">
+      <div class="top">
+        <img class="logo" src="assets/logo.png" alt="ACC" />
+        <div class="titles">
+          <h1>شركة المركز العربي للاستشارات</h1>
+          <p>موقع بسيط لإنشاء كارت تهنئة رمضان بالاسم</p>
+        </div>
+      </div>
+
+      <!-- Landing -->
+      <section id="page1" class="content center">
+        <div class="hint" style="max-width:680px;margin:0 auto;">
+          اضغطي على الزر لبدء إنشاء البطاقة. (لا توجد أي إعدادات—فقط الاسم والتحميل)
+        </div>
+        <div class="btnRow" style="margin-top:16px;">
+          <button id="startBtn" type="button">إنشاء بطاقة التهنئة</button>
+        </div>
+      </section>
+
+      <!-- Enter name -->
+      <section id="page2" class="content hidden">
+        <div class="field">
+          <label for="nameInput">الاسم</label>
+          <input id="nameInput" type="text" autocomplete="name" />
+        </div>
+        <div class="btnRow">
+          <button id="showBtn" type="button">عرض التهنئة</button>
+          <button id="backBtn" type="button" class="secondary">رجوع</button>
+        </div>
+        <div class="hint">بعد “عرض التهنئة” ستظهر المعاينة، ثم يمكنك التحميل.</div>
+      </section>
+
+      <!-- Preview -->
+      <section id="page3" class="content hidden">
+        <div class="btnRow">
+          <button id="dlStory" type="button">تحميل ستوري</button>
+          <button id="dlSquare" type="button" class="secondary">تحميل مربع</button>
+        </div>
+
+        <div class="previewWrap">
+          <img id="previewImg" alt="preview" />
+        </div>
+
+        <div class="btnRow">
+          <button id="editBtn" type="button" class="secondary">تعديل الاسم</button>
+        </div>
+
+        <div id="status" class="status"></div>
+        <div id="fallback" class="hidden">
+          <div class="hint">لو التحميل ما اشتغلش، اضغطي هنا:</div>
+          <div class="btnRow">
+            <a id="openImg" class="miniLink" href="#" target="_blank" rel="noopener">فتح الصورة في تبويب جديد</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+<script>
+  // =========================
+  // Easy tuning: BOX position
+  // =========================
+  // Coordinates are in ORIGINAL image pixels (1080x1920 / 1080x1080)
+  const STORY_BOX  = { x:338, y:1490, w:445, h:196, offsetX:0, offsetY:0 };
+  const SQUARE_BOX = { x:335, y:842,  w:450, h:109, offsetX:0, offsetY:0 };
+
+  const FONT_FAMILY = "MajallaCustom";
+  const FONT_COLOR = "#ffffff"; // أبيض
+
+  const page1 = document.getElementById("page1");
+  const page2 = document.getElementById("page2");
+  const page3 = document.getElementById("page3");
+
+  const startBtn = document.getElementById("startBtn");
+  const backBtn = document.getElementById("backBtn");
+  const showBtn = document.getElementById("showBtn");
+  const editBtn = document.getElementById("editBtn");
+
+  const nameInput = document.getElementById("nameInput");
+  const previewImg = document.getElementById("previewImg");
+  const statusEl = document.getElementById("status");
+  const dlStory = document.getElementById("dlStory");
+  const dlSquare = document.getElementById("dlSquare");
+
+  const fallback = document.getElementById("fallback");
+  const openImg = document.getElementById("openImg");
+
+  let lastName = "";
+  let last = { story: null, square: null };
+  let lastBlobUrl = null;
+
+  function go(n){
+    page1.classList.add("hidden");
+    page2.classList.add("hidden");
+    page3.classList.add("hidden");
+    (n===1?page1:n===2?page2:page3).classList.remove("hidden");
+  }
+  function setStatus(msg){ statusEl.textContent = msg || ""; }
+  function clearFallback(){
+    fallback.classList.add("hidden");
+    openImg.href = "#";
+    if(lastBlobUrl){ try{ URL.revokeObjectURL(lastBlobUrl); }catch(e){} }
+    lastBlobUrl = null;
+  }
+
+  startBtn.addEventListener("click", ()=>{ go(2); nameInput.focus(); });
+  backBtn.addEventListener("click", ()=>{ go(1); });
+  editBtn.addEventListener("click", ()=>{ go(2); nameInput.focus(); });
+
+  function loadImage(src){
+    return new Promise((resolve, reject)=>{
+      const img = new Image();
+      img.onload = ()=>resolve(img);
+      img.onerror = ()=>reject(new Error("failed to load: "+src));
+      img.src = src;
+    });
+  }
+
+  async function ensureFont(){
+    try{
+      await document.fonts.load('48px "' + FONT_FAMILY + '"');
+      await document.fonts.ready;
+    }catch(e){}
+  }
+
+  function fitFont(ctx, text, boxW, boxH){
+    let size = Math.floor(boxH * 0.60);
+    size = Math.max(22, Math.min(size, 140));
+    ctx.font = size + 'px ' + FONT_FAMILY;
+    while(ctx.measureText(text).width > (boxW - 24) && size > 22){
+      size -= 2;
+      ctx.font = size + 'px ' + FONT_FAMILY;
+    }
+    return size;
+  }
+
+  async function render(kind, name){
+    await ensureFont();
+    const src = kind === "story" ? "assets/story.png" : "assets/square.png";
+    const img = await loadImage(src);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+
+    const box = kind === "story" ? STORY_BOX : SQUARE_BOX;
+    ctx.fillStyle = FONT_COLOR;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    fitFont(ctx, name, box.w, box.h);
+
+    const cx = box.x + box.w/2 + (box.offsetX||0);
+    const cy = box.y + box.h/2 + (box.offsetY||0);
+
+    ctx.fillText(name, cx, cy);
+    return canvas;
+  }
+
+  function downloadCanvas(canvas, filename){
+    clearFallback();
+    canvas.toBlob((blob)=>{
+      if(!blob){
+        alert("تعذر إنشاء الملف.");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      lastBlobUrl = url;
+
+      // Primary download
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      // Fallback: open in new tab
+      openImg.href = url;
+      fallback.classList.remove("hidden");
+
+      // Cleanup later
+      setTimeout(()=>{ try{ URL.revokeObjectURL(url); }catch(e){} }, 120000);
+    }, "image/png", 1.0);
+  }
+
+  showBtn.addEventListener("click", async ()=>{
+    const name = (nameInput.value || "").trim();
+    if(!name){
+      nameInput.focus();
+      return;
+    }
+    lastName = name;
+    last = { story: null, square: null };
+    clearFallback();
+    setStatus("جاري تجهيز المعاينة...");
+    go(3);
+    try{
+      // default preview: square
+      last.square = await render("square", name);
+      previewImg.src = last.square.toDataURL("image/png");
+      setStatus("جاهز. اختاري التحميل (ستوري أو مربع).");
+    }catch(e){
+      console.error(e);
+      setStatus("حصل خطأ في تجهيز المعاينة. تأكدي إن الملفات موجودة داخل assets عند النشر.");
+    }
+  });
+
+  dlSquare.addEventListener("click", async ()=>{
+    if(!lastName) return;
+    try{
+      if(!last.square) last.square = await render("square", lastName);
+      previewImg.src = last.square.toDataURL("image/png");
+      downloadCanvas(last.square, `Ramadan_${lastName}_square.png`);
+    }catch(e){
+      alert("تعذر التحميل.");
+    }
+  });
+
+  dlStory.addEventListener("click", async ()=>{
+    if(!lastName) return;
+    try{
+      if(!last.story) last.story = await render("story", lastName);
+      previewImg.src = last.story.toDataURL("image/png");
+      downloadCanvas(last.story, `Ramadan_${lastName}_story.png`);
+    }catch(e){
+      alert("تعذر التحميل.");
+    }
+  });
+</script>
+</body>
+</html>
